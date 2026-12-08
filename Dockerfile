@@ -95,7 +95,7 @@ RUN printf '\n=====================================================\n Install sy
     sed -i 's/^PermitRootLogin .*/PermitRootLogin no/g' /etc/ssh/sshd_config && sed -i 's/^ChallengeResponseAuthentication .*/ChallengeResponseAuthentication no/g' /etc/ssh/sshd_config && \
     sed -i 's/^PubkeyAuthentication .*/PubkeyAuthentication yes/g' /etc/ssh/sshd_config && sed -i 's/^.*PasswordAuthentication yes.*/PasswordAuthentication no/g' /etc/ssh/sshd_config && \
     sed -i 's/.*\[supervisord\].*/&\nnodaemon=true\nloglevel=debug/' /etc/supervisor/supervisord.conf && \
-    sed -i 's/.*ConnectPort 443.*/ConnectPort 6443/' /etc/tinyproxy/tinyproxy.conf && sed -i '/.*ConnectPort 563.*/d' /etc/tinyproxy/tinyproxy.conf && \
+    sed -i 's/.*ConnectPort 443.*/ConnectPort 6443/' /etc/tinyproxy/tinyproxy.conf && sed -i 's/.*ConnectPort 563.*/ConnectPort 8443\nConnectPort 8444/' /etc/tinyproxy/tinyproxy.conf && \
     mkdir -p /var/run/sshd /var/log/supervisor /data/shared /home/bosh/.ssh && chmod 700 /home/bosh /home/bosh/.ssh && \
     printf '\n=====================================================\n Install clis and tools\n=====================================================\n' && \
     installBinary() { printf "\n=> Add $1 CLI\n" ; curl -sSLo /usr/local/bin/$2 "$3" ; } && \
